@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # 1. Aplikasi Laravel (PHP-FPM 8.3)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cinetix-app:latest
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./storage:/var/www/storage
+    environment:
+      APP_NAME: "CineTix"
+      APP_ENV: "production"
+      APP_KEY: "base64:yQ9yVohCXcXktF/IqVphNxNs7TGQfL8HJsFQf57W4R0="
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost"
+      DB_CONNECTION: "mysql"
+      DB_HOST: "gateway01.ap-southeast-1.prod.aws.tidbcloud.com"
+      DB_PORT: "4000"
+      DB_DATABASE: "db_bioskop"
+      DB_USERNAME: "sS45sRxkvEsbkPj.root"
+      DB_PASSWORD: "FL7B02eXGofpBG0I"
+    networks:
+      - cinetix-network
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  # 2. Web Server Nginx (Menangani Trafik & Domain Utama)
+  webserver:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - cinetix-network
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  cinetix-network:
+    driver: bridge
