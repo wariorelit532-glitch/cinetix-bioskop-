@@ -25,32 +25,53 @@
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/65 to-slate-950/35 pointer-events-none"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/50 pointer-events-none"></div>
 
-        <!-- Foreground Content (Layout Seperti Tadi: Judul, Sinopsis, Tombol Pesan Kursi & Trailer) -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <!-- Foreground Content: Promosi Spesial CineTix -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
             <div class="max-w-2xl space-y-6">
 
-                <!-- Title -->
+                <!-- Promo Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                    <span class="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>🔥 Promo Spesial &bull; Jaminan Harga Termurah</span>
+                </div>
+
+                <!-- Main Promotional Headline -->
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
-                    {{ $heroMovie->title }}
+                    Nonton Bioskop Seru, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500">Harga Paling Hemat</span> di CineTix!
                 </h1>
 
-                <!-- Synopsis -->
-                <p class="text-slate-300 text-base sm:text-lg line-clamp-3 leading-relaxed">
-                    {{ $heroMovie->synopsis }}
+                <!-- Promo Description -->
+                <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                    Pesan tiket film favoritmu tanpa antre panjang! Nikmati diskon hingga <strong>30%</strong>, bebas pilih kursi bioskop terbaik di XXI, CGV & Cinepolis, dan bayar cepat pakai QRIS atau E-Wallet.
                 </p>
+
+                <!-- Value Highlights -->
+                <div class="grid grid-cols-3 gap-3 pt-1 border-t border-slate-800/80">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 font-semibold">
+                        <i class="fa-solid fa-tags text-amber-400 text-sm"></i>
+                        <span>Diskon s/d 30%</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 font-semibold">
+                        <i class="fa-solid fa-couch text-emerald-400 text-sm"></i>
+                        <span>Bebas Pilih Kursi</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 font-semibold">
+                        <i class="fa-solid fa-bolt text-blue-400 text-sm"></i>
+                        <span>Tiket Instan</span>
+                    </div>
+                </div>
 
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="{{ route('booking.create', $heroMovie->id) }}" class="px-7 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-amber-500/25 flex items-center gap-3 transition-all hover:scale-105 active:scale-95">
+                    <a href="{{ route('booking.create') }}" class="px-7 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-amber-500/25 flex items-center gap-3 transition-all hover:scale-105 active:scale-95">
                         <i class="fa-solid fa-ticket text-lg"></i>
-                        <span>Pesan Kursi Sekarang</span>
+                        <span>Pesan Tiket Sekarang</span>
                     </a>
                     
-                    <button onclick="openTrailer('{{ addslashes($heroMovie->title) }}', '{{ $heroMovie->trailer_url }}')" 
-                            class="px-6 py-3.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold rounded-xl backdrop-blur-sm flex items-center gap-2.5 transition-all hover:border-amber-500/50">
-                        <i class="fa-solid fa-circle-play text-red-500 text-lg"></i>
-                        <span>Tonton Trailer</span>
-                    </button>
+                    <a href="#populer" class="px-6 py-3.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold rounded-xl backdrop-blur-sm flex items-center gap-2.5 transition-all hover:border-amber-500/50">
+                        <i class="fa-solid fa-fire text-amber-400 text-base"></i>
+                        <span>Lihat Film Populer</span>
+                    </a>
                 </div>
             </div>
         </div>
