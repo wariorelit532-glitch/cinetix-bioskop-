@@ -251,7 +251,7 @@ async function loadSeatLayout(showtimeId) {
     `;
 
     try {
-        const response = await fetch(`{{ route('booking.seats') }}?showtime_id=${showtimeId}`);
+        const response = await fetch(`{{ route('booking.seats', [], false) }}?showtime_id=${showtimeId}`);
         const result = await response.json();
 
         if (result.status !== 'success') {
@@ -380,7 +380,7 @@ async function handleBookingSubmit(e) {
     const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     try {
-        const response = await fetch("{{ route('booking.store') }}", {
+        const response = await fetch("{{ route('booking.store', [], false) }}", {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
