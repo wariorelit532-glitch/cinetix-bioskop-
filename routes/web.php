@@ -6,8 +6,19 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\AdminMovieController;
 
-// 1. Halaman Publik & Pemesanan Tiket
-Route::get('/', [MovieController::class, 'index'])->name('home');
+// 1. Redirect Halaman Utama ke Login (Otomatis ke Login jika belum masuk)
+Route::get('/', function () {
+    if (auth()->check()) {
+        if (auth()->user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+        return redirect()->route('home');
+    }
+    return redirect()->route('login');
+});
+
+// 2. Halaman Beranda / Katalog Film & Pemesanan Tiket
+Route::get('/beranda', [MovieController::class, 'index'])->name('home');
 Route::get('/film/{slug}', [MovieController::class, 'show'])->name('movies.show');
 
 Route::get('/pesan-tiket/{movieId?}', [BookingController::class, 'create'])->name('booking.create');
